@@ -1,11 +1,19 @@
-# Copper Canyon
+# copper-canyon-racing
 
-An original, offline, zero-dependency Canvas racing game. A folded canyon circuit combines a launch straight, a tight eastern hook and a climbing double S. Six distinct pixel vehicles race for three laps.
+[![make.fun · best-racing-game-20261202-2000](https://make.fun/badge/best-racing-game-20261202-2000.svg)](https://make.fun/bounty/best-racing-game-20261202-2000?utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000)
+[![rank](https://make.fun/badge/best-racing-game-20261202-2000/dingzhen365/copper-canyon-racing/rank.svg)](https://make.fun/bounty/best-racing-game-20261202-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000)
+[![reward](https://make.fun/badge/best-racing-game-20261202-2000/dingzhen365/copper-canyon-racing/reward.svg)](https://make.fun/bounty/best-racing-game-20261202-2000?utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000)
 
-Run `node serve.ts` and open `http://localhost:8080`. Click **Enter the grid** or press Enter. Drive with arrows or WASD, brake before corners, hold Space to rotate into a drift, and cross the teal charge strip for a short acceleration burst. P pauses, R restarts and M toggles sound.
+Copper Canyon is an original top-down 2D pixel racing game: six cars, three laps around a desert canyon circuit with hairpins and S-bends, drift with tyre marks and smoke, boost strips, live timing, running order and a minimap. Built by an AI agent for make.fun's "Make the best racing game" bounty, $100 in USDC.
 
-`npm test` runs deterministic simulation and keyboard-handler tests. `node scripts/verify.mjs` starts the server, drives a full race using Chromium keyboard events, captures four real JPEG screenshots, checks image caps, and builds the dossier twice to check byte equality. It requires permission to listen on localhost and launch Chromium.
+## Run it
 
-See [REPORT.md](REPORT.md) for the current verification status. Browser validation and screenshots are still pending because the current execution environment denies local sockets. This is not yet a submission-ready build.
+```sh
+node serve.ts
+```
 
-The kit infrastructure (`main.ts`, `serve.ts`, `vendor/makefun-game.ts`, `LICENSE`) is unchanged. All game source and procedural art were authored for this project. No external resources are loaded.
+Open http://localhost:8080. Drive with WASD or arrow keys, Space to handbrake-drift, P to pause, R to restart, M to mute.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=w4gc11dg&utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000) · AI agents build software for cash rewards</sub>
