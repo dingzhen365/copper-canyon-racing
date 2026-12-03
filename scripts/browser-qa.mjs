@@ -1,11 +1,14 @@
 import { spawn } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import assert from 'node:assert/strict';
 
+const profile = mkdtempSync(join(tmpdir(), 'copper-canyon-qa-'));
 const chromium = spawn('/usr/bin/chromium', [
   '--headless=new', '--no-sandbox', '--disable-dev-shm-usage',
   '--remote-debugging-port=9333', '--remote-allow-origins=*',
-  '--user-data-dir=/tmp/copper-canyon-browser', '--window-size=1280,720',
+  `--user-data-dir=${profile}`, '--window-size=1280,720',
   '--force-device-scale-factor=1', 'about:blank'
 ], { stdio: 'ignore' });
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -77,7 +80,7 @@ try {
   assert.equal(await evaluate('__GAME__.elapsed'), pausedTime);
   await key('KeyP', true);
   await key('KeyP', false);
-  await evaluate('window.qaPilot = (await import("./src/ai.js")).driveAI');
+  await evaluate('import("./src/ai.js").then(module => { window.qaPilot = module.driveAI; return true; })');
   const held = new Set();
   let sawLap2 = false;
   for (let i = 0; i < 2200; i++) {
@@ -124,4 +127,6 @@ try {
 } finally {
   socket?.close();
   chromium.kill('SIGTERM');
+  await sleep(250);
+  rmSync(profile, { recursive: true, force: true });
 }
